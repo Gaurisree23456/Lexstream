@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "JobListing": {
+      "title": "JobListing",
+      "description": "A legal internship or job opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Position title (e.g., Summer Associate)" },
+        "firm": { "type": "string", "description": "Firm or organization name" },
+        "location": { "type": "string", "description": "City, State or Remote" },
+        "category": { "type": "string", "description": "Category (e.g., Big Law, Public Interest, Clerkship)" },
+        "description": { "type": "string", "description": "Full job description" },
+        "requirements": { "type": "string", "description": "Qualifications and requirements" },
+        "deadline": { "type": "string", "format": "date", "description": "Application deadline" },
+        "coverImage": { "type": "string", "description": "URL for the cinematic cover image" },
+        "isFeatured": { "type": "boolean", "description": "Whether this is the hero feature" },
+        "salary": { "type": "string", "description": "Salary range or stipend info" }
+      },
+      "required": ["title", "firm", "category", "coverImage"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Information about the law student.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "lawSchool": { "type": "string" },
+        "graduationYear": { "type": "number" },
+        "interests": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A job saved by a user to their list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": "JobListing",
+      "description": "Collection of all legal opportunities."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    },
+    "/users/{userId}/savedJobs/{savedId}": {
+      "schema": "SavedJob",
+      "description": "User's personal list of saved opportunities."
+    }
+  }
+}
